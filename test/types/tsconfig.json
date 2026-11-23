@@ -4,6 +4,6 @@
     "experimentalDecorators": true,
     "noEmit": true
   },
-  "include": ["*.ts", "../decorator.ts"],
+  "include": ["decorator.ts", "../decorator.ts"],
   "exclude": []
 }

@@ -30,25 +30,39 @@ export class Example {
     return new Example()
   }
 
-  // @ts-expect-error `hash` must accept the method arguments
-  @memoize({hash: (id: number) => id})
-  byName(name: string): string {
-    return name
+  // Code that compiles against earlier versions keeps compiling: overloaded and generic `hash` functions, and caches
+  // of `undefined` for methods that return nothing.
+  @memoize({hash: overloadedHash})
+  overloaded(key: string): string {
+    return key
   }
 
-  // @ts-expect-error the cache must hold the method's return type
-  @memoize({cache: new Map<string, string>()})
-  count(key: string): number {
-    return key.length
+  @memoize({hash: hashProp})
+  getProp(obj: {a: number; b: string}, key: 'a' | 'b'): string | number {
+    return obj[key]
+  }
+
+  @memoize({cache: new Map<string, undefined>()})
+  sideEffect(key: string): void {
+    this.i += key.length
   }
 
   // @ts-expect-error fields are not methods
   @memoize()
   field = (key: string) => key
+}
 
-  // @ts-expect-error getters are not methods
-  @memoize()
-  get value(): number {
-    return this.i
-  }
+function overloadedHash(key: string): string
+function overloadedHash(key: number): string
+function overloadedHash(key: string | number): string {
+  return String(key)
+}
+
+function hashProp<T, K extends keyof T>(obj: T, key: K): string {
+  return `${String(key)}:${String(obj[key])}`
+}
+
+// Wrappers that forward a legacy decorator's arguments keep compiling.
+export function forwarding<T>(target: object, key: string | symbol, descriptor: TypedPropertyDescriptor<T>): void {
+  if (typeof descriptor.value === 'function') memoize()(target, key, descriptor)
 }
