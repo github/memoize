@@ -47,7 +47,7 @@
     "@eslint/js": "^9.37.0",
     "@github/prettier-config": "0.0.6",
     "@types/node": "^22.18.8",
-    "@typescript-eslint/parser": "^8.46.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "eslint": "^9.37.0",
     "eslint-import-resolver-typescript": "^4.4.4",
     "eslint-plugin-compat": "^6.0.2",
