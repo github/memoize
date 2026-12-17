@@ -22,6 +22,8 @@ export default defineConfig({
       },
     },
   ],
+  // test/ is excluded from tsconfig.json, so tell Oxc to lower legacy decorators explicitly.
+  oxc: {decorator: {legacy: true}},
   test: {
     globals: false,
     environment: 'node',
