@@ -9,8 +9,10 @@
     "target": "ES2016",
     "module": "ESNext",
     "moduleResolution": "node",
+    "ignoreDeprecations": "6.0",
     "declaration": true,
     "declarationMap": true,
+    "rootDir": ".",
     "outDir": "dist/esm",
     "experimentalDecorators": true,
     "skipLibCheck": true
